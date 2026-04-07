@@ -33,19 +33,29 @@ int main() {
     float suma; // Acumulador para cálculos
 
     // ==========================================
-    // 2. INGRESO DE DATOS Y VALIDACIÓN
+    // 2. INGRESO DE DATOS Y VALIDACIÓN (CORREGIDO)
     // ==========================================
     printf("--- REGISTRO DE CALIFICACIONES ---\n");
     for (i = 0; i < ESTUDIANTES; i++) {
         printf("\nEstudiante %d:\n", i + 1);
         for (j = 0; j < ASIGNATURAS; j++) {
-            do {
+            while (1) { // Bucle infinito controlado
                 printf("  Asignatura %d (0-10): ", j + 1);
-                scanf("%f", &notas[i][j]);
-                if (notas[i][j] < 0 || notas[i][j] > 10) {
+                
+                // Verificamos si la entrada es un número flotante válido
+                if (scanf("%f", &notas[i][j]) != 1) {
+                    printf("  [ERROR] Entrada no valida. Usa numeros y el punto '.' para decimales.\n");
+                    while(getchar() != '\n'); // <--- ESTO LIMPIA EL BUFFER (LA CLAVE)
+                    continue; 
+                }
+
+                // Validamos el rango solicitado (0 a 10) [cite: 310]
+                if (notas[i][j] >= 0 && notas[i][j] <= 10) {
+                    break; // Salida del while si la nota es correcta
+                } else {
                     printf("  [ERROR] La nota debe estar entre 0 y 10.\n");
                 }
-            } while (notas[i][j] < 0 || notas[i][j] > 10); // VALIDACIÓN [cite: 310]
+            }
         }
     }
 
