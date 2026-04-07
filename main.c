@@ -2,7 +2,10 @@
     Universidad de las Américas (UDLA)
     Carrera: Ingeniería de Software
     Materia: Programación 1
-    Estudiante: Kevin Alexander Egas Pozo
+    Estudiantes: Kevin Alexander Egas Pozo
+                 Cesar Yunga
+                 Christian Fiallos
+                 Jardi Caseres
     Proyecto: Gestión de Calificaciones Multidimensional
 */
 
